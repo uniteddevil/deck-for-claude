@@ -8,7 +8,7 @@ and Claude Code setup.
 > Use your accounts within Anthropic's terms.
 
 <p align="center">
-  <img src="docs/profiles.png" alt="The Profiles window: your regular Claude, then three profiles named Work, Studio and Research" width="640">
+  <img src="docs/demo.gif" alt="The Profiles window: your regular Claude is running, then Work, Studio and Research are opened one after another and each card turns to Running" width="700">
 </p>
 
 ## What it does
