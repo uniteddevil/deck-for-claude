@@ -7,6 +7,10 @@ and Claude Code setup.
 > Anthropic. It relies on how Claude Desktop behaves today, so an update to Claude can break it.
 > Use your accounts within Anthropic's terms.
 
+<p align="center">
+  <img src="docs/profiles.png" alt="The Profiles window with four profiles: Personal, Work, Studio and Research" width="640">
+</p>
+
 ## What it does
 
 - **One isolated Claude per profile**, all open at once, with a coloured Dock icon.
@@ -17,6 +21,14 @@ and Claude Code setup.
 - **Repairs itself:** puts a profile back if an update relaunches it on your main account, and
   restores its colour.
 - **Dock-safe launchers**, a menu bar panel, health checks, and a `deck` command-line tool.
+
+Making a profile takes a name and a colour. The switches below it are optional:
+
+<p align="center">
+  <img src="docs/new-profile.png" alt="The New profile sheet with a name field, eight colours and four switches" width="420">
+</p>
+
+<sub>Screenshots use made-up demo profiles.</sub>
 
 ## Requirements
 
