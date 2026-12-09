@@ -198,6 +198,61 @@ struct ProfileTile: View {
     }
 }
 
+/// Your regular Claude, first in the grid. It can be opened or brought forward and nothing else:
+/// no menu, no recolouring, no removal.
+struct DefaultClaudeTile: View {
+    @EnvironmentObject var model: AppModel
+    @State private var hover = false
+
+    private var running: Bool { model.defaultRunning }
+    private var color: ProfileColor { .orange }
+    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: Deck.cardRadius, style: .continuous) }
+
+    var body: some View {
+        ProfileArt(color: color, initial: "C")
+            .aspectRatio(Deck.cardRatio, contentMode: .fit)
+            .overlay {
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(alignment: .top) {
+                        StatusChip(status: running ? .running : .closed)
+                        Spacer(minLength: 4)
+                    }
+                    Spacer(minLength: 8)
+                    Text("Claude")
+                        .font(.system(size: 21, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text("Your regular account")
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(.white.opacity(0.78))
+                        .padding(.top, 2)
+                    Button(action: open) {
+                        Text(running ? "Show" : "Open")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(running ? Color.white : color.deep)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 32)
+                            .background(running ? Color.white.opacity(0.22) : Color.white, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 12)
+                }
+                .padding(14)
+            }
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(.white.opacity(0.16), lineWidth: 1))
+            .shadow(color: running ? color.swiftUI.opacity(0.5) : .black.opacity(0.22), radius: running ? 22 : 10, y: running ? 6 : 5)
+            .scaleEffect(hover ? 1.025 : 1)
+            .animation(.spring(duration: 0.25), value: hover)
+            .onHover { hover = $0 }
+            .contentShape(shape)
+            .onTapGesture { open() }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Claude, your regular account, \(running ? "running" : "closed")")
+    }
+
+    private func open() { Task { await model.openDefaultClaude() } }
+}
+
 struct NewProfileTile: View {
     let action: () -> Void
     @State private var hover = false

@@ -61,7 +61,13 @@ struct MenuPanel: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 8)
             }
-            ForEach(model.profiles) { PanelRow(profile: $0) }
+            if model.defaultInstalled {
+                PanelRow(mark: Profile(id: "default", name: "Claude", color: .orange), title: "Claude",
+                         status: model.defaultRunning ? .running : .closed) { await model.openDefaultClaude() }
+            }
+            ForEach(model.profiles) { p in
+                PanelRow(mark: p, title: p.name, status: model.status(p)) { await model.launch(p) }
+            }
 
             if let worst = model.findings.first(where: { $0.severity != .info }) {
                 Divider().padding(.vertical, 4)
@@ -87,18 +93,18 @@ struct MenuPanel: View {
 }
 
 private struct PanelRow: View {
-    @EnvironmentObject var model: AppModel
-    let profile: Profile
+    let mark: Profile
+    let title: String
+    let status: ProfileStatus
+    let action: () async -> Void
     @State private var hover = false
 
-    private var status: ProfileStatus { model.status(profile) }
-
     var body: some View {
-        Button { Task { await model.launch(profile) } } label: {
+        Button { Task { await action() } } label: {
             HStack(spacing: 10) {
-                Monogram(profile: profile)
+                Monogram(profile: mark)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(profile.name).font(.system(size: 13.5, weight: .medium))
+                    Text(title).font(.system(size: 13.5, weight: .medium))
                     Text(status.label).font(.system(size: 11.5)).foregroundStyle(.secondary)
                 }
                 Spacer()

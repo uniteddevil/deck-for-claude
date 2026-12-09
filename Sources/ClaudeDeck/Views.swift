@@ -8,7 +8,8 @@ struct ContentView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 168, maximum: 210), spacing: 18, alignment: .top)]
 
-    private var runningCount: Int { model.profiles.filter { model.isRunning($0) }.count }
+    private var runningCount: Int { model.profiles.filter { model.isRunning($0) }.count + (model.defaultRunning ? 1 : 0) }
+    private var totalCount: Int { model.profiles.count + (model.defaultInstalled ? 1 : 0) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,6 +25,7 @@ struct ContentView: View {
                     EmptyState(showNew: $showNew).padding(.top, 36)
                 } else {
                     LazyVGrid(columns: columns, spacing: 18) {
+                        if model.defaultInstalled { DefaultClaudeTile() }
                         ForEach(model.profiles) { ProfileTile(profile: $0) }
                         NewProfileTile { showNew = true }
                     }
@@ -54,7 +56,7 @@ struct ContentView: View {
                     .font(.system(size: 30, weight: .bold))
                     .tracking(-0.5)
                 if !model.profiles.isEmpty {
-                    Text(runningCount == 0 ? "None open" : "\(runningCount) of \(model.profiles.count) open")
+                    Text(runningCount == 0 ? "None open" : "\(runningCount) of \(totalCount) open")
                         .font(.system(size: 13))
                         .foregroundStyle(.secondary)
                 }

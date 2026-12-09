@@ -30,6 +30,9 @@ final class AppModel: ObservableObject {
     /// A profile that is about to be signed in for the first time while another Claude is open.
     @Published var signInWarning: Profile?
     @Published var busy = false
+    /// Your regular Claude: shown beside the profiles, never changed by them.
+    @Published var defaultRunning = false
+    var defaultInstalled: Bool { FileManager.default.fileExists(atPath: paths.claudeApp.path) }
 
     @Published var autoRehome: Bool {
         didSet { UserDefaults.standard.set(autoRehome, forKey: "autoRehome") }
@@ -137,6 +140,7 @@ final class AppModel: ObservableObject {
         reload()
         let ps = profiles, sc = scanner
         instances = await Task.detached { sc.scan(profiles: ps) }.value
+        defaultRunning = scanner.defaultClaudeRunning()
         restoreIcons()
         let hideIcons = UserDefaults.standard.bool(forKey: "hideIconNotice")
         findings = doctor.check(profiles: profiles, instances: instances,
@@ -229,6 +233,25 @@ final class AppModel: ObservableObject {
         }
         do {
             try await launcher.launch(p)
+            await tick()
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    /// Bring your regular Claude forward, or start it if it's closed. It's only ever opened the
+    /// way Finder would open it, so nothing about it changes.
+    func openDefaultClaude() async {
+        let url = paths.claudeApp.standardizedFileURL
+        // By process, never by app: profiles share Claude's bundle ID.
+        if let running = NSWorkspace.shared.runningApplications.first(where: { $0.bundleURL?.standardizedFileURL == url }) {
+            running.activate(options: [.activateAllWindows])
+            return
+        }
+        let cfg = NSWorkspace.OpenConfiguration()
+        cfg.activates = true
+        // A profile may be open already; without this macOS can hand back that one instead.
+        cfg.createsNewApplicationInstance = true
+        do {
+            try await NSWorkspace.shared.openApplication(at: url, configuration: cfg)
             await tick()
         } catch { errorMessage = error.localizedDescription }
     }

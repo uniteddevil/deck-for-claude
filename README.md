@@ -8,12 +8,14 @@ and Claude Code setup.
 > Use your accounts within Anthropic's terms.
 
 <p align="center">
-  <img src="docs/profiles.png" alt="The Profiles window with four profiles: Personal, Work, Studio and Research" width="640">
+  <img src="docs/profiles.png" alt="The Profiles window: your regular Claude, then three profiles named Work, Studio and Research" width="640">
 </p>
 
 ## What it does
 
-- **One isolated Claude per profile**, all open at once, with a coloured Dock icon.
+- **One isolated Claude per profile**, all open at once, with a coloured Dock icon. Your regular
+  Claude sits first in the list so you can open or bring it forward too; Deck for Claude never
+  changes it.
 - **Sign-ins come back to the right window.** Google and connector sign-ins return through a
   `claude://` link that macOS would otherwise hand to your main Claude.
 - **Claude Code too:** an optional `claude-<profile>` terminal command with its own config folder,
@@ -28,7 +30,7 @@ Making a profile takes a name and a colour. The switches below it are optional:
   <img src="docs/new-profile.png" alt="The New profile sheet with a name field, eight colours and four switches" width="420">
 </p>
 
-<sub>Screenshots use made-up demo profiles.</sub>
+<sub>Screenshots use made-up demo profiles. The first card is a real, running Claude.</sub>
 
 ## Requirements
 
