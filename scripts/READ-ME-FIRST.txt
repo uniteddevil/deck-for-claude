@@ -1,0 +1,46 @@
+Deck for Claude
+Run several Claude Desktop accounts side by side.
+A personal project. Not made or endorsed by Anthropic.
+
+
+YOU NEED
+- macOS 14 or later
+- Claude Desktop installed in your Applications folder
+
+
+INSTALL
+1. Drag "Deck for Claude" onto the Applications folder in this window.
+   Run it from Applications, not from this disk image.
+2. Open it.
+If macOS says it can't verify the app, that copy isn't notarized by Apple. If you
+trust the person who sent it, click Done, then open System Settings > Privacy &
+Security, scroll down, and click "Open Anyway" next to Deck for Claude.
+
+
+FIRST USE
+1. Click "New profile", give it a name and a colour.
+2. Turn on "Route sign-in links" at the bottom of the window BEFORE signing in.
+   Without it, a Google sign-in lands in your regular Claude.
+3. Click "Open", then sign in inside that window.
+
+If macOS blocks the Dock colour, turn on Deck for Claude under
+Privacy & Security > App Management. It's optional.
+
+To keep a profile in your Dock, use "Create Dock launcher" in the card's ... menu
+and drag that to the Dock. Don't pin the running Claude window: it would open on
+your main account.
+
+
+WHAT IT CHANGES ON YOUR MAC
+- Copies of Claude and each profile's data, in
+  ~/Library/Application Support/ClaudeDeck
+- Optional terminal commands in ~/.local/bin
+- Optional launchers in ~/Applications
+- While "Route sign-in links" is on and a profile is open, claude:// links pass
+  through Deck for Claude
+
+
+UNINSTALL
+Turn off "Route sign-in links", quit Deck for Claude and the profile windows, then
+delete the app. Delete the ClaudeDeck folder above only if you also want to erase
+the profiles and their sign-ins.
