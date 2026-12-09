@@ -87,8 +87,11 @@ read, and only when you ask to import history or copy connectors.
 - A pinned launcher and the running window show as two Dock icons.
 - Link routing goes by the Claude you used last. If that can't be told, your main Claude gets it.
 - The custom icon passes `codesign --verify` but not `--strict`.
-- Not yet tried: Intel Macs, macOS before 27, importing history from a live install, and
-  notarized builds.
+- **Copying connectors copies their secrets.** "Copy my Desktop connectors" duplicates your
+  connector settings into the new profile, and those can include API keys or tokens. The copy stays
+  on your Mac in that profile's folder, but you now have the keys in two places. Skip the option and
+  set the connectors up again if you would rather not.
+- Not yet tried: Intel Macs, macOS before 27, and importing history from a live install.
 
 ## Development
 
