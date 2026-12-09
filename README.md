@@ -40,15 +40,21 @@ Making a profile takes a name and a colour. The switches below it are optional:
 
 ## Install
 
-There is no notarized download yet, so build it yourself:
+**Download:** get `Deck-for-Claude-0.1.0.dmg` from the
+[latest release](https://github.com/uniteddevil/deck-for-claude/releases/latest), open it and drag
+the app to Applications. It is signed and notarized by Apple, so it opens without a warning. macOS
+lists the developer as Osira Labs, Inc., the team the build is signed under.
+
+**Or build it yourself:**
 
 ```sh
 ./scripts/build.sh
 cp -R "build/Deck for Claude.app" /Applications/
 ```
 
-`./scripts/dmg.sh` makes a disk image to hand to someone else. With a "Developer ID Application"
-certificate and `NOTARY_PROFILE` set it also notarizes it.
+`./scripts/dmg.sh` makes a disk image. With a "Developer ID Application" certificate and
+`NOTARY_PROFILE` set (see `xcrun notarytool store-credentials`) it also notarizes it. Without them
+it signs ad hoc and each recipient approves the app once in Privacy & Security.
 
 ## First use
 
